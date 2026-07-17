@@ -10,7 +10,7 @@ This is a standalone sample project for testing/demo purposes only.
 ## Endpoints
 
 ```
-POST /checkout      ⭐ intentionally slow — the main target
+POST /checkout
 POST /payment
 GET  /orders?userId=...
 GET  /products
@@ -140,18 +140,3 @@ curl -X POST http://localhost:4000/payment \
   -H "Content-Type: application/json" \
   -d '{ "userId": "<user id>", "amount": 999 }'
 ```
-
-## Suggested "before / after" demo flow
-
-1. Call `POST /checkout` a few times, capture the latency (traced
-   through whatever observability tool you're testing).
-2. Feed the trace to your analyzer — it should flag the sequential
-   awaits, N+1 product/inventory fetches, missing cache, and missing
-   index described above.
-3. Apply the fixes:
-   - `Promise.all()` the user fetch, `getProductsByIds()`,
-     `checkInventoryBatch()`, and `calculateTax()` together.
-   - Add a cache in front of `getUserById` / `getProductById`.
-   - Add `orderSchema.index({ userId: 1, createdAt: -1 })` in
-     `Order.ts`.
-4. Re-run `POST /checkout` and compare latency before/after.
