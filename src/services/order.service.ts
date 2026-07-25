@@ -33,7 +33,7 @@ export const createOrder = async (input: CreateOrderInput): Promise<IOrder> => {
 export const getOrdersByUser = async (userId: string) => {
   const orders = await Order.find({ userId }).sort({ createdAt: -1 }).lean();
 
-  const hydrated = [];
+  const hydrated = await hydrateOrders(orders);
   for (const order of orders) {
     const items = [];
     for (const item of order.items) {
