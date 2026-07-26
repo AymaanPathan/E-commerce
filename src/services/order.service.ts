@@ -38,13 +38,7 @@ export const getOrdersByUser = async (userId: string) => {
     const items = [];
     for (const item of order.items) {
       // N+1: one DB round trip per line item, per order.
-      const cachedProduct = getProductFromCache(String(item.productId));
-if (cachedProduct) {
-  items.push({ ...item, product: cachedProduct });
-} else {
-  const product = await getProductById(String(item.productId));
-  cacheProduct(String(item.productId), product);
-  items.push({ ...item, product });
+      const product = await getProductById(String(item.productId));
       items.push({ ...item, product });
     }
     hydrated.push({ ...order, items });
