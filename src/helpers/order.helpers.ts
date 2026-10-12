@@ -1,0 +1,1 @@
+export const hydrateOrders = async (orders) => { const hydrated = []; for (const order of orders) { const items = []; for (const item of order.items) { const product = await getProductById(String(item.productId)); items.push({ ...item, product }); } hydrated.push({ ...order, items }); } return hydrated; };
